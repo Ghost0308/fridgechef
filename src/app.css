@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #fbf6ef;
+  --color-paper: #fffaf3;
+  --color-ink: #2b2118;
+  --color-ink-soft: #6b5a48;
+  --color-line: #eadfcf;
+  --color-terra: #c8553d;
+  --color-terra-deep: #9e3f2a;
+  --color-sage: #6b8a5a;
+  --color-sage-deep: #4a6438;
+  --color-sage-soft: #e6efe2;
+  --color-amber: #d9962b;
+  --color-amber-soft: #fbeccf;
+  --color-danger: #a63d2f;
+  --color-danger-soft: #f5e3df;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lora", "Georgia", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+  ::selection { background: rgba(200, 85, 61, 0.25); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-terra); outline-offset: 3px; border-radius: 4px; }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+    border-radius: 12px; padding: 0.6rem 1.15rem; font-weight: 600; font-size: 0.92rem;
+    border: 1px solid transparent; cursor: pointer; text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary { background: var(--color-terra); color: #fff; box-shadow: 0 8px 22px -12px rgba(200,85,61,0.6); }
+  .btn-primary:hover { background: var(--color-terra-deep); color: #fff; transform: translateY(-1px); text-decoration: none; }
+  .btn-secondary { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-line); }
+  .btn-secondary:hover { background: var(--color-sage-soft); border-color: var(--color-sage); color: var(--color-ink); text-decoration: none; }
+  .btn-ghost { background: transparent; color: var(--color-ink-soft); border-color: transparent; }
+  .btn-ghost:hover { background: rgba(200,85,61,0.08); color: var(--color-ink); text-decoration: none; }
+  .btn-danger { background: var(--color-danger); color: #fff; }
+  .btn-danger:hover { background: #8a3024; color: #fff; }
+  .btn-small { padding: 0.35rem 0.75rem; font-size: 0.82rem; border-radius: 9px; }
+
+  .panel {
+    background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 16px;
+    padding: 1.5rem; box-shadow: 0 6px 20px -14px rgba(43,33,24,0.25);
+  }
+  .input {
+    width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--color-line);
+    border-radius: 12px; font: inherit; font-size: 0.95rem; background: #fff; color: var(--color-ink);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .input:focus { outline: none; border-color: var(--color-terra); box-shadow: 0 0 0 3px rgba(200,85,61,0.15); }
+  .field label { display: block; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-soft); margin-bottom: 0.35rem; font-family: var(--font-mono); }
+
+  .badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; font-family: var(--font-mono); }
+  .badge-fresh { background: var(--color-sage-soft); color: var(--color-sage-deep); }
+  .badge-soon { background: var(--color-amber-soft); color: #7a5a00; }
+  .badge-expired { background: var(--color-danger-soft); color: var(--color-danger); }
+  .badge-out { background: #eee6d9; color: var(--color-ink-soft); }
+
+  .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .card-hover:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px rgba(43,33,24,0.3); }
+}
+
+@layer utilities {
+  .animate-rise { animation: rise 0.5s cubic-bezier(0.2,0.7,0.2,1) both; }
+  @keyframes rise { from { opacity:0; transform:translateY(10px);} to { opacity:1; transform:translateY(0);} }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

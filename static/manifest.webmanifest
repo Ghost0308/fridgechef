@@ -1,0 +1,13 @@
+{
+  "name": "FridgeChef - Use what you have",
+  "short_name": "FridgeChef",
+  "description": "Track fridge items, expiry dates, and cook from what you have.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf6ef",
+  "theme_color": "#c8553d",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

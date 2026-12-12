@@ -12,6 +12,10 @@ updates:
         dependency-type: "production"
       dev:
         dependency-type: "development"
+    ignore:
+      # svelte-check 4 only accepts TypeScript 5 or 6 as a peer. Drop this once it supports 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"

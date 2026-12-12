@@ -1,5 +1,9 @@
 <script lang="ts">
 	import favicon from '#lib/assets/favicon.svg';
+	// Fonts are bundled with the app so no page load goes out to a font CDN.
+	import '@fontsource-variable/inter';
+	import '@fontsource-variable/lora';
+	import '@fontsource-variable/jetbrains-mono';
 	import '../app.css';
 	import type { LayoutProps } from './$types';
 
@@ -8,9 +12,6 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </svelte:head>
 
 <header class="sticky top-0 z-40 border-b border-[var(--color-line)] bg-[var(--color-cream)]/85 backdrop-blur-sm">

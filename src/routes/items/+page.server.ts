@@ -8,7 +8,10 @@ import {
 	listCategories,
 	type ItemOutcome
 } from '#lib/server/items';
+import { parseId, parseItemForm } from '#lib/server/forms';
 import { computeWasteStats } from '#lib/util/recipes';
+
+const OUTCOMES: ReadonlySet<string> = new Set<ItemOutcome>(['active', 'used', 'wasted']);
 
 export const load: PageServerLoad = async () => {
 	const items = listItems(true);
@@ -23,39 +26,27 @@ export const load: PageServerLoad = async () => {
 export const actions: Actions = {
 	add: async ({ request }) => {
 		const data = await request.formData();
-		const name = String(data.get('name') ?? '').trim();
-		const quantity = Number(data.get('quantity') ?? 1);
-		const unit = String(data.get('unit') ?? 'pc').trim() || 'pc';
-		const categoryId = data.get('categoryId') ? Number(data.get('categoryId')) : null;
-		const expiresAt = new Date(String(data.get('expiresAt') ?? ''));
-		const notes = String(data.get('notes') ?? '').trim();
-		if (!name || isNaN(expiresAt.getTime())) {
-			return fail(400, { message: 'Name and a valid expiry date are required.' });
-		}
-		createItem({
-			name,
-			categoryId,
-			quantity: isNaN(quantity) || quantity <= 0 ? 1 : quantity,
-			unit,
-			purchasedAt: new Date(),
-			expiresAt,
-			notes
-		});
+		const categoryIds = new Set(listCategories().map((c) => c.id));
+		const parsed = parseItemForm(data, categoryIds);
+		if (!parsed.ok) return fail(400, { message: parsed.message });
+		createItem({ ...parsed.value, purchasedAt: new Date() });
 		return { success: true };
 	},
 	delete: async ({ request }) => {
 		const data = await request.formData();
-		const id = Number(data.get('id'));
-		if (!isNaN(id)) deleteItem(id);
+		const id = parseId(data.get('id'));
+		if (id === null) return fail(400, { message: 'Unknown item.' });
+		deleteItem(id);
 		return { success: true };
 	},
 	outcome: async ({ request }) => {
 		const data = await request.formData();
-		const id = Number(data.get('id'));
-		const outcome = String(data.get('outcome') ?? 'active') as ItemOutcome;
-		if (!isNaN(id) && (outcome === 'active' || outcome === 'used' || outcome === 'wasted')) {
-			markOutcome(id, outcome);
+		const id = parseId(data.get('id'));
+		const outcome = String(data.get('outcome') ?? 'active');
+		if (id === null || !OUTCOMES.has(outcome)) {
+			return fail(400, { message: 'Invalid item outcome.' });
 		}
+		markOutcome(id, outcome as ItemOutcome);
 		return { success: true };
 	}
 };

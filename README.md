@@ -1,56 +1,32 @@
-# sv
+# FridgeChef - Fridge-to-Recipe & Waste Tracker
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+FridgeChef helps households cut food waste by tracking what is in the fridge, surfacing items expiring within 3 days, matching recipes against on-hand ingredients, and recording used vs. wasted outcomes.
 
-## Creating a project
+## Features
 
-If you're seeing this, you've probably already done this step. Congrats!
+- **Dashboard**: expired, expiring soon (within 3 days), fresh counts, food-saved rate, food-group balance across active inventory, and quick Used/Wasted resolution buttons.
+- **Fridge Inventory (`/items`)**: add items with quantity, unit, category, and expiry date; filter by Active, Expiring, Used, Wasted, or All; search by name or notes.
+- **Recipe Matcher (`/recipes` & `/recipes/[id]`)**: ranks seeded recipes by ingredient match percentage (with plural normalization), search and tag/time filters, serving scaler (`0.5x`, `1x`, `2x`), live Have/Need indicators, and one-click "I cooked this" deduction.
+- **Shopping List (`/shopping`)**: aggregates missing ingredients for top-matching recipes, persists checked items in `localStorage`, and adds purchased items straight back into your fridge.
 
-```sh
-# create a new project
-npx sv create my-app
+## Stack
+
+- SvelteKit + Svelte 5 (Runes) + TypeScript
+- Tailwind CSS v4
+- SQLite (`better-sqlite3`) + Drizzle ORM
+- Vitest + `svelte-check`
+
+## Local Setup
+
+```bash
+npm install
+npm run dev -- --port 4312
 ```
 
-To recreate this project with the same configuration:
+## Checks
 
-```sh
-# recreate this project
-npx sv@1.7.1 create --template minimal --types ts --install npm fridgechef
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
+```bash
+npm run check
+npm test
 npm run build
 ```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.

@@ -17,6 +17,8 @@ export const items = sqliteTable('items', {
 	expiresAt: integer('expires_at', { mode: 'timestamp' }).notNull(),
 	notes: text('notes').default(''),
 	used: integer('used', { mode: 'boolean' }).notNull().default(false),
+	outcome: text('outcome').notNull().default('active'),
+	resolvedAt: integer('resolved_at', { mode: 'timestamp' }),
 	createdAt: integer('created_at', { mode: 'timestamp' }).notNull()
 });
 

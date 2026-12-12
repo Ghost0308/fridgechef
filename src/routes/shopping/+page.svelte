@@ -1,7 +1,30 @@
 <script lang="ts">
-	import type { PageData } from './$types';
+	import { onMount } from 'svelte';
+	import type { ActionData, PageData } from './$types';
 
-	let { data }: { data: PageData } = $props();
+	let { data, form }: { data: PageData; form: ActionData } = $props();
+	let checked = $state<Record<string, boolean>>({});
+	const STORAGE_KEY = 'fridgechef.shopping.checked';
+
+	onMount(() => {
+		try {
+			const raw = localStorage.getItem(STORAGE_KEY);
+			if (raw) checked = JSON.parse(raw);
+		} catch {
+			// Ignore storage failures
+		}
+	});
+
+	function toggle(item: string) {
+		checked = { ...checked, [item]: !checked[item] };
+		try {
+			localStorage.setItem(STORAGE_KEY, JSON.stringify(checked));
+		} catch {
+			// Ignore storage failures
+		}
+	}
+
+	const checkedCount = $derived(data.missing.filter((m) => checked[m]).length);
 </script>
 
 <svelte:head>
@@ -16,21 +39,47 @@
 	</p>
 </section>
 
+{#if form?.addedCount}
+	<p class="mb-4 rounded-xl border border-[var(--color-sage)] bg-[var(--color-sage-soft)] px-4 py-3 text-sm font-medium text-[var(--color-sage-deep)]" role="status">
+		Added {form.addedCount} item{form.addedCount === 1 ? '' : 's'} to your fridge with a 7-day default expiry.
+	</p>
+{/if}
+{#if form?.message}
+	<p class="mb-4 rounded-xl bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-danger)]" role="alert">
+		{form.message}
+	</p>
+{/if}
+
 {#if data.missing.length === 0}
 	<div class="panel text-center text-[var(--color-ink-soft)]">
 		You have everything for your top recipes. Nothing to buy!
 	</div>
 {:else}
-	<div class="panel">
+	<form method="POST" action="?/addToFridge" class="panel">
 		<ul class="divide-y divide-[var(--color-line)]">
 			{#each data.missing as item}
-				<li class="flex items-center gap-3 py-2">
-					<input type="checkbox" class="size-4 accent-[var(--color-terra)]" />
-					<span class="font-semibold">{item}</span>
+				<li class="py-2">
+					<label class="flex cursor-pointer items-center gap-3">
+						<input
+							type="checkbox"
+							name="items"
+							value={item}
+							checked={Boolean(checked[item])}
+							onchange={() => toggle(item)}
+							class="size-4 accent-[var(--color-terra)]"
+						/>
+						<span class="font-semibold {checked[item] ? 'line-through text-[var(--color-ink-soft)]' : ''}">{item}</span>
+					</label>
 				</li>
 			{/each}
 		</ul>
-	</div>
+		<div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-line)] pt-4">
+			<span class="text-xs text-[var(--color-ink-soft)]">{checkedCount} checked</span>
+			<button type="submit" class="btn btn-primary btn-small" disabled={checkedCount === 0}>
+				Add checked to fridge
+			</button>
+		</div>
+	</form>
 {/if}
 
 <section class="mt-8">

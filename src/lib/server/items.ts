@@ -1,6 +1,9 @@
 import { eq } from 'drizzle-orm';
 import { db } from './db';
 import { items, categories } from './schema';
+import { normalizeIngredient } from '../util/recipes';
+
+export type ItemOutcome = 'active' | 'used' | 'wasted';
 
 export type ItemInput = {
 	name: string;
@@ -12,9 +15,11 @@ export type ItemInput = {
 	notes?: string;
 };
 
-export function listItems(includeUsed = false) {
+export function listItems(includeResolved = false) {
 	const rows = db.select().from(items).all();
-	return includeUsed ? rows : rows.filter((r) => !r.used);
+	return includeResolved
+		? rows
+		: rows.filter((r) => !r.used && (r.outcome ?? 'active') === 'active');
 }
 
 export function getItem(id: number) {
@@ -33,6 +38,8 @@ export function createItem(input: ItemInput) {
 			expiresAt: input.expiresAt,
 			notes: input.notes ?? '',
 			used: false,
+			outcome: 'active',
+			resolvedAt: null,
 			createdAt: new Date()
 		})
 		.returning()
@@ -58,7 +65,32 @@ export function deleteItem(id: number) {
 }
 
 export function markUsed(id: number, used: boolean) {
-	db.update(items).set({ used }).where(eq(items.id, id)).run();
+	markOutcome(id, used ? 'used' : 'active');
+}
+
+export function markOutcome(id: number, outcome: ItemOutcome) {
+	const isResolved = outcome !== 'active';
+	db.update(items)
+		.set({
+			used: isResolved,
+			outcome,
+			resolvedAt: isResolved ? new Date() : null
+		})
+		.where(eq(items.id, id))
+		.run();
+}
+
+export function markItemsUsedByNames(ingredientNames: string[]): number {
+	const targets = new Set(ingredientNames.map(normalizeIngredient));
+	const active = listItems(false);
+	let updated = 0;
+	for (const item of active) {
+		if (targets.has(normalizeIngredient(item.name))) {
+			markOutcome(item.id, 'used');
+			updated += 1;
+		}
+	}
+	return updated;
 }
 
 export function listCategories() {

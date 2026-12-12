@@ -24,3 +24,6 @@ Thumbs.db
 *.db-wal
 *.db-shm
 fridgechef.db
+
+# Test coverage reports
+/coverage

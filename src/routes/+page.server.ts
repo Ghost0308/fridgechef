@@ -1,6 +1,7 @@
 import type { Actions, PageServerLoad } from './$types';
 import { fail } from '@sveltejs/kit';
 import { listCategories, listItems, markOutcome } from '#lib/server/items';
+import { parseId } from '#lib/server/forms';
 import { recipeSuggestions } from '#lib/server/recipes';
 import { expiryStatus } from '#lib/util/expiry';
 import { computeWasteStats, summarizeFoodGroups } from '#lib/util/recipes';
@@ -40,9 +41,9 @@ export const load: PageServerLoad = async () => {
 export const actions: Actions = {
 	resolve: async ({ request }) => {
 		const data = await request.formData();
-		const id = Number(data.get('id'));
+		const id = parseId(data.get('id'));
 		const outcome = String(data.get('outcome') ?? '');
-		if (isNaN(id) || (outcome !== 'used' && outcome !== 'wasted')) {
+		if (id === null || (outcome !== 'used' && outcome !== 'wasted')) {
 			return fail(400, { message: 'Invalid item outcome.' });
 		}
 		markOutcome(id, outcome);

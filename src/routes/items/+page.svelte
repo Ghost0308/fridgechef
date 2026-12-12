@@ -54,15 +54,15 @@
 	<form method="POST" action="?/add" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 		<div class="field">
 			<label for="name">Name</label>
-			<input id="name" name="name" class="input" required placeholder="Tomatoes" />
+			<input id="name" name="name" class="input" required maxlength="80" placeholder="Tomatoes" />
 		</div>
 		<div class="field">
 			<label for="quantity">Quantity</label>
-			<input id="quantity" name="quantity" type="number" step="0.1" min="0.1" class="input" value="1" />
+			<input id="quantity" name="quantity" type="number" step="0.1" min="0.1" max="100000" class="input" value="1" />
 		</div>
 		<div class="field">
 			<label for="unit">Unit</label>
-			<input id="unit" name="unit" class="input" value="pc" placeholder="pc, kg, L" />
+			<input id="unit" name="unit" class="input" maxlength="20" value="pc" placeholder="pc, kg, L" />
 		</div>
 		<div class="field">
 			<label for="categoryId">Category</label>
@@ -79,7 +79,7 @@
 		</div>
 		<div class="field sm:col-span-2 lg:col-span-2">
 			<label for="notes">Notes</label>
-			<input id="notes" name="notes" class="input" placeholder="Where it is, how to use" />
+			<input id="notes" name="notes" class="input" maxlength="500" placeholder="Where it is, how to use" />
 		</div>
 		<div class="flex items-end">
 			<button type="submit" class="btn btn-primary w-full">Add to fridge</button>

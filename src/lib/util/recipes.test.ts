@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
 	computeWasteStats,
+	hasIngredient,
+	ingredientMatches,
 	normalizeIngredient,
 	parseSteps,
 	summarizeFoodGroups
@@ -58,5 +60,22 @@ describe('recipe and waste utilities', () => {
 		]);
 		expect(summary[0]).toEqual({ label: 'Produce', count: 2, percent: 50 });
 		expect(summary).toHaveLength(3);
+	});
+});
+
+describe('ingredientMatches', () => {
+	it('matches when the item names the ingredient, plural or not', () => {
+		expect(ingredientMatches('Greek yogurt', 'yogurt')).toBe(true);
+		expect(ingredientMatches('Cherry tomatoes', 'tomato')).toBe(true);
+		expect(ingredientMatches('Eggs', 'egg')).toBe(true);
+		expect(ingredientMatches('Dark soy sauce', 'soy sauce')).toBe(true);
+		expect(hasIngredient(['Milk', 'Chicken thighs'], 'chicken')).toBe(true);
+	});
+
+	it("doesn't match on part of an ingredient", () => {
+		expect(ingredientMatches('Pepper', 'bell pepper')).toBe(false);
+		expect(ingredientMatches('Soy milk', 'soy sauce')).toBe(false);
+		expect(ingredientMatches('Anything', '')).toBe(false);
+		expect(hasIngredient([], 'egg')).toBe(false);
 	});
 });

@@ -2,6 +2,13 @@
 
 ## 2026-12-13
 
+- A new look, built around the inside of a fridge. The dashboard is now "Use first": a shelf with a column for food past its date, today, tomorrow, and the two days after, where you can mark things used or thrown out on the spot. On a phone the shelf scrolls sideways.
+- Food is good through the whole of its expiry date. Before, anything expiring today showed as expired from midnight.
+- New items get a category guessed from their name when you don't pick one, so "What's in the fridge" isn't mostly "Uncategorized".
+- Recipes count an ingredient as on hand when a fridge item names it, so "Greek yogurt" covers yogurt and "Chicken thighs" covers chicken. "I cooked this" uses the same rule.
+- The dashboard only suggests recipes that use something you have, and says which of your things they use.
+- Plainer words throughout: "use tomorrow" instead of "1d left", "thrown out" instead of "wasted", dates like "13 Dec".
+- Barlow and Barlow Condensed replace Inter, Lora and JetBrains Mono, still bundled with the app.
 - Fixed adding, updating and removing anything from a browser. The `no-referrer` policy made browsers send `Origin: null` on form posts, which SvelteKit rejects as cross-site, so every form failed with a 403. The policy is now `same-origin`, which still keeps the referrer from other sites.
 
 ## 2026-12-12

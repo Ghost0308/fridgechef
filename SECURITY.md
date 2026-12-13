@@ -15,7 +15,7 @@ FridgeChef is meant for one household on a trusted network. The thing to know fi
 | Another site submitting forms in the background (CSRF) | SvelteKit refuses form posts whose `Origin` isn't the app's own, so `ORIGIN` has to be set to the real URL |
 | Script injection through item names or notes | Svelte escapes everything it renders, there's no `{@html}`, and a Content-Security-Policy only allows the app's own scripts plus SvelteKit's nonce |
 | Being framed or sniffed | `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` |
-| Leaking where you came from | `Referrer-Policy: no-referrer`, and fonts are bundled instead of loaded from a CDN |
+| Leaking where you came from | `Referrer-Policy: same-origin`, so other sites never see a referrer, and fonts are bundled instead of loaded from a CDN |
 | Oversized or malformed form posts | Lengths, quantities and ids are checked on the server, and an unknown category is a 400, not a crash |
 | SQL injection | Every query goes through Drizzle with bound parameters |
 | A tampered dependency | The lockfile is committed, CI installs with `npm ci --ignore-scripts` and runs `npm audit` and `npm audit signatures`, and Dependabot waits 7 days before new releases |

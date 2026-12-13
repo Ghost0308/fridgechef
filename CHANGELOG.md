@@ -1,5 +1,9 @@
 # FridgeChef Changelog
 
+## 2026-12-13
+
+- Fixed adding, updating and removing anything from a browser. The `no-referrer` policy made browsers send `Origin: null` on form posts, which SvelteKit rejects as cross-site, so every form failed with a 403. The policy is now `same-origin`, which still keeps the referrer from other sites.
+
 ## 2026-12-12
 
 - Fixed a fresh install. The tables were never created, so a new clone failed with "no such table" on the first page. The schema is now created on start, and older databases still get the waste-tracking columns.

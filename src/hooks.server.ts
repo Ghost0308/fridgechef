@@ -9,7 +9,9 @@ let seeded = false;
 const SECURITY_HEADERS: Record<string, string> = {
 	'X-Content-Type-Options': 'nosniff',
 	'X-Frame-Options': 'DENY',
-	'Referrer-Policy': 'no-referrer',
+	// Not no-referrer: under that, browsers send `Origin: null` on form posts, and
+	// SvelteKit's cross-site check then rejects every form in the app with a 403.
+	'Referrer-Policy': 'same-origin',
 	'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
 	'Cross-Origin-Opener-Policy': 'same-origin'
 };

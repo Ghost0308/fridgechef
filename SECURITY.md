@@ -24,7 +24,7 @@ Out of scope: anyone with access to the machine or the database file, and browse
 
 ## Reporting a problem
 
-Please don't open a public issue for a security problem. Once the repository is public, report it privately through GitHub instead:
+Please don't open a public issue for a security problem. Report it privately through GitHub instead:
 
 https://github.com/Ghost0308/fridgechef/security/advisories/new
 

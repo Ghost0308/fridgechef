@@ -46,7 +46,7 @@ npm run test:coverage  # tests, failing below the coverage thresholds in vite.co
 npm run build
 ```
 
-CI runs those on Node 22 and 24, then starts the built server on an empty database and checks every page, the security headers and form validation. It also runs `npm audit`, `npm audit signatures`, zizmor on the workflows and gitleaks, plus CodeQL and OpenSSF Scorecard once the repo is public.
+CI runs those on Node 22 and 24, then starts the built server on an empty database and checks every page, the security headers and form validation. It also runs `npm audit`, `npm audit signatures`, zizmor on the workflows and gitleaks, plus CodeQL and OpenSSF Scorecard.
 
 ## License
 

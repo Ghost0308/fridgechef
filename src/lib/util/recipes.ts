@@ -5,6 +5,25 @@ export function normalizeIngredient(name: string): string {
 		.replace(/(ies|es|s)$/, (m) => (m === 'ies' ? 'y' : ''));
 }
 
+function ingredientWords(name: string): string[] {
+	return (name.toLowerCase().match(/[a-z]+/g) ?? []).map(normalizeIngredient);
+}
+
+/**
+ * Whether a fridge item covers a recipe ingredient: every word of the
+ * ingredient appears in the item's name, so "Greek yogurt" counts as yogurt
+ * and "Cherry tomatoes" as tomato.
+ */
+export function ingredientMatches(itemName: string, ingredient: string): boolean {
+	const have = new Set(ingredientWords(itemName));
+	const need = ingredientWords(ingredient);
+	return need.length > 0 && need.every((word) => have.has(word));
+}
+
+export function hasIngredient(pantry: readonly string[], ingredient: string): boolean {
+	return pantry.some((item) => ingredientMatches(item, ingredient));
+}
+
 /**
  * Parse stored numbered or period-delimited recipe steps into clean step strings
  * without stray leading step numbers ("1. ", "2. ").

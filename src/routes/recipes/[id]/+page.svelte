@@ -13,10 +13,10 @@
 	<title>FridgeChef - {data.recipe.title}</title>
 </svelte:head>
 
-<a href="/recipes" class="mb-4 inline-flex items-center gap-1 text-sm text-[var(--color-ink-soft)] hover:text-[var(--color-terra)]">&larr; Back to recipes</a>
+<a href="/recipes" class="mb-4 inline-flex items-center gap-1 text-sm text-[var(--color-ink-soft)] hover:text-[var(--color-leaf)]">&larr; Back to recipes</a>
 
 {#if form?.cooked}
-	<p class="mb-4 rounded-xl border border-[var(--color-sage)] bg-[var(--color-sage-soft)] px-4 py-3 text-sm font-medium text-[var(--color-sage-deep)]" role="status">
+	<p class="mb-4 rounded-xl border border-[var(--color-leaf)] bg-[var(--color-leaf-soft)] px-4 py-3 text-sm font-medium text-[var(--color-leaf-deep)]" role="status">
 		Nice! Marked {form.markedCount} matching fridge item{form.markedCount === 1 ? '' : 's'} as used.
 	</p>
 {/if}
@@ -24,7 +24,6 @@
 <section class="panel">
 	<div class="flex flex-wrap items-start justify-between gap-4">
 		<div>
-			<p class="font-mono text-xs uppercase tracking-widest text-[var(--color-terra)]">{data.recipe.tags}</p>
 			<h1 class="mt-1 text-3xl">{data.recipe.title}</h1>
 			<p class="mt-2 text-[var(--color-ink-soft)]">{data.recipe.description}</p>
 			<div class="mt-4 flex flex-wrap items-center gap-4 text-sm text-[var(--color-ink-soft)]">
@@ -37,7 +36,7 @@
 		</div>
 
 		<div class="flex flex-wrap items-center gap-2">
-			<span class="font-mono text-xs text-[var(--color-ink-soft)]">Scale:</span>
+			<span class="text-sm font-semibold text-[var(--color-ink-soft)]">Servings</span>
 			{#each [0.5, 1, 2] as factor}
 				<button
 					type="button"
@@ -62,7 +61,7 @@
 					{#if ing.inFridge}
 						<span class="badge badge-fresh">in fridge</span>
 					{:else if !ing.optional}
-						<span class="badge badge-soon">missing</span>
+						<span class="badge badge-out">to buy</span>
 					{/if}
 					{#if ing.optional}<span class="badge badge-out">optional</span>{/if}
 				</div>

@@ -2,7 +2,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { listItems, markItemsUsedByNames } from '#lib/server/items';
 import { getRecipe } from '#lib/server/recipes';
-import { normalizeIngredient } from '#lib/util/recipes';
+import { hasIngredient } from '#lib/util/recipes';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const id = Number(params.id);
@@ -10,10 +10,10 @@ export const load: PageServerLoad = async ({ params }) => {
 	if (!detail) throw error(404, 'Recipe not found');
 
 	const pantry = listItems(false);
-	const pantrySet = new Set(pantry.map((item) => normalizeIngredient(item.name)));
+	const pantryNames = pantry.map((item) => item.name);
 	const ingredients = detail.ingredients.map((ing) => ({
 		...ing,
-		inFridge: pantrySet.has(normalizeIngredient(ing.name))
+		inFridge: hasIngredient(pantryNames, ing.name)
 	}));
 
 	return {

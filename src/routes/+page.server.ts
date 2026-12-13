@@ -3,7 +3,7 @@ import { fail } from '@sveltejs/kit';
 import { listCategories, listItems, markOutcome } from '#lib/server/items';
 import { parseId } from '#lib/server/forms';
 import { recipeSuggestions } from '#lib/server/recipes';
-import { expiryStatus } from '#lib/util/expiry';
+import { expiryStatus, SHELF_DAYS, SHELF_LABELS, shelfDay } from '#lib/util/expiry';
 import { computeWasteStats, summarizeFoodGroups } from '#lib/util/recipes';
 
 export const load: PageServerLoad = async () => {
@@ -17,7 +17,17 @@ export const load: PageServerLoad = async () => {
 	const soon = items.filter((i) => expiryStatus(i.expiresAt, now) === 'soon');
 	const fresh = items.filter((i) => expiryStatus(i.expiresAt, now) === 'fresh');
 	const pantry = items.map((i) => i.name);
-	const suggestions = recipeSuggestions(pantry).slice(0, 4);
+	// Only recipes that use something you have. A 0% match isn't a suggestion.
+	const suggestions = recipeSuggestions(pantry)
+		.filter((s) => s.matchPercent > 0)
+		.slice(0, 4);
+
+	// The "use first" shelf: one column per day, oldest first.
+	const shelf = SHELF_DAYS.map((day) => ({
+		day,
+		label: SHELF_LABELS[day],
+		items: items.filter((i) => shelfDay(i.expiresAt, now) === day)
+	}));
 
 	const waste = computeWasteStats(allItems);
 	const foodGroups = summarizeFoodGroups(
@@ -32,6 +42,7 @@ export const load: PageServerLoad = async () => {
 		soon,
 		fresh,
 		suggestions,
+		shelf,
 		waste,
 		foodGroups,
 		now: now.toISOString()

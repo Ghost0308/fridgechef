@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { db } from './db';
 import { recipes, recipeIngredients } from './schema';
-import { normalizeIngredient } from '../util/recipes';
+import { hasIngredient } from '../util/recipes';
 
 export type RecipeMatch = {
 	recipe: typeof recipes.$inferSelect;
@@ -28,7 +28,6 @@ export function getRecipe(id: number) {
 
 export function recipeSuggestions(pantry: string[]): RecipeMatch[] {
 	const allRecipes = listRecipes();
-	const pantrySet = new Set(pantry.map(normalizeIngredient));
 
 	return allRecipes
 		.map((recipe) => {
@@ -41,7 +40,7 @@ export function recipeSuggestions(pantry: string[]): RecipeMatch[] {
 			const have: string[] = [];
 			const missing: string[] = [];
 			for (const ing of ingredients) {
-				if (pantrySet.has(normalizeIngredient(ing.name))) have.push(ing.name);
+				if (hasIngredient(pantry, ing.name)) have.push(ing.name);
 				else if (!ing.optional) missing.push(ing.name);
 			}
 			const matchPercent =

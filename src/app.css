@@ -1,82 +1,128 @@
 @import "tailwindcss";
 
+/*
+ * FridgeChef looks like the inside of a fridge: cool white shelves on a frosted
+ * liner, with labels in a condensed face like the ones on supermarket stickers
+ * and label-maker tape. Colour is only ever used to say how fresh food is:
+ * leaf for fine, yolk for soon, tomato for past its date.
+ */
 @theme inline {
-  --color-cream: #fbf6ef;
-  --color-paper: #fffaf3;
-  --color-ink: #2b2118;
-  --color-ink-soft: #6b5a48;
-  --color-line: #eadfcf;
-  --color-terra: #a63a25;
-  --color-terra-deep: #852b1a;
-  --color-sage: #476638;
-  --color-sage-deep: #344d28;
-  --color-sage-soft: #e6efe2;
-  --color-amber: #945f08;
-  --color-amber-soft: #fbeccf;
-  --color-danger: #a63d2f;
-  --color-danger-soft: #f5e3df;
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Lora Variable", "Lora", "Georgia", serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --color-frost: #edf2f1;
+  --color-frost-deep: #dde6e4;
+  --color-shelf: #ffffff;
+  --color-ink: #1c2a30;
+  --color-ink-soft: #4d5f66;
+  --color-line: #cfdbd9;
+  --color-leaf: #2b7a4b;
+  --color-leaf-deep: #1f5c38;
+  --color-leaf-soft: #e1f0e6;
+  --color-yolk: #8a5e00;
+  --color-yolk-bright: #f2c14e;
+  --color-yolk-soft: #fbf0d4;
+  --color-tomato: #b8321c;
+  --color-tomato-soft: #f8e1dc;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
   body {
-    background: var(--color-cream);
+    background: var(--color-frost);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
-  ::selection { background: rgba(200, 85, 61, 0.25); color: var(--color-ink); }
-  :focus-visible { outline: 2px solid var(--color-terra); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0;
+  }
+  h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.3rem; font-weight: 600; }
+  ::selection { background: var(--color-yolk-bright); color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 2px; border-radius: 6px; }
+  a { color: inherit; }
 }
 
 @layer components {
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-    border-radius: 12px; padding: 0.6rem 1.15rem; font-weight: 600; font-size: 0.92rem;
-    border: 1px solid transparent; cursor: pointer; text-decoration: none;
-    transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    min-height: 2.75rem; border-radius: 10px; padding: 0.55rem 1.1rem;
+    font-weight: 600; font-size: 1rem; border: 1.5px solid transparent;
+    cursor: pointer; text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
-  .btn-primary { background: var(--color-terra); color: #fff; box-shadow: 0 8px 22px -12px rgba(200,85,61,0.6); }
-  .btn-primary:hover { background: var(--color-terra-deep); color: #fff; transform: translateY(-1px); text-decoration: none; }
-  .btn-secondary { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-line); }
-  .btn-secondary:hover { background: var(--color-sage-soft); border-color: var(--color-sage); color: var(--color-ink); text-decoration: none; }
-  .btn-ghost { background: transparent; color: var(--color-ink-soft); border-color: transparent; }
-  .btn-ghost:hover { background: rgba(200,85,61,0.08); color: var(--color-ink); text-decoration: none; }
-  .btn-danger { background: var(--color-danger); color: #fff; }
-  .btn-danger:hover { background: #8a3024; color: #fff; }
-  .btn-small { padding: 0.35rem 0.75rem; font-size: 0.82rem; border-radius: 9px; }
+  .btn-primary { background: var(--color-leaf); color: #fff; }
+  .btn-primary:hover { background: var(--color-leaf-deep); color: #fff; }
+  .btn-secondary { background: var(--color-shelf); color: var(--color-ink); border-color: var(--color-line); }
+  .btn-secondary:hover { border-color: var(--color-ink); }
+  .btn-ghost { background: transparent; color: var(--color-ink-soft); }
+  .btn-ghost:hover { color: var(--color-ink); background: var(--color-frost-deep); }
+  .btn-danger { background: var(--color-shelf); color: var(--color-tomato); border-color: var(--color-tomato); }
+  .btn-danger:hover { background: var(--color-tomato); color: #fff; }
+  .btn-small { min-height: 2.25rem; padding: 0.3rem 0.8rem; font-size: 0.9rem; border-radius: 8px; }
 
+  /* A shelf: white, flat, sitting on the frost with a hard edge rather than a shadow. */
   .panel {
-    background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 16px;
-    padding: 1.5rem; box-shadow: 0 6px 20px -14px rgba(43,33,24,0.25);
+    background: var(--color-shelf); border: 1px solid var(--color-line); border-radius: 14px;
+    padding: 1.5rem; box-shadow: 0 2px 0 var(--color-frost-deep);
   }
   .input {
-    width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--color-line);
-    border-radius: 12px; font: inherit; font-size: 0.95rem; background: #fff; color: var(--color-ink);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    width: 100%; min-height: 2.75rem; padding: 0.55rem 0.8rem; border: 1.5px solid var(--color-line);
+    border-radius: 10px; font: inherit; font-size: 1rem; background: var(--color-shelf); color: var(--color-ink);
+    transition: border-color 0.15s ease;
   }
-  .input:focus { outline: none; border-color: var(--color-terra); box-shadow: 0 0 0 3px rgba(200,85,61,0.15); }
-  .field label { display: block; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-soft); margin-bottom: 0.35rem; font-family: var(--font-mono); }
+  .input:hover { border-color: var(--color-ink-soft); }
+  .input:focus { outline: none; border-color: var(--color-leaf); box-shadow: 0 0 0 3px var(--color-leaf-soft); }
+  .field label { display: block; font-weight: 600; font-size: 0.95rem; color: var(--color-ink); margin-bottom: 0.3rem; }
 
-  .badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; font-family: var(--font-mono); }
-  .badge-fresh { background: var(--color-sage-soft); color: var(--color-sage-deep); }
-  .badge-soon { background: var(--color-amber-soft); color: #7a5a00; }
-  .badge-expired { background: var(--color-danger-soft); color: var(--color-danger); }
-  .badge-out { background: #eee6d9; color: var(--color-ink-soft); }
+  /* Freshness tags, shaped like a strip of label tape. */
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.55rem;
+    border-radius: 4px; font-family: var(--font-display); font-size: 0.95rem; font-weight: 600;
+  }
+  .badge-fresh { background: var(--color-leaf-soft); color: var(--color-leaf-deep); }
+  .badge-soon { background: var(--color-yolk-soft); color: var(--color-yolk); }
+  .badge-expired { background: var(--color-tomato-soft); color: var(--color-tomato); }
+  .badge-out { background: var(--color-frost-deep); color: var(--color-ink-soft); }
 
-  .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-  .card-hover:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px rgba(43,33,24,0.3); }
+  .card-hover { transition: border-color 0.15s ease; }
+  .card-hover:hover { border-color: var(--color-ink-soft); }
+
+  /* The "use first" shelf on the dashboard. */
+  .shelf { display: grid; gap: 0.75rem; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .shelf-day {
+    background: var(--color-shelf); border: 1px solid var(--color-line); border-radius: 14px;
+    border-top: 6px solid var(--tone); padding: 0.9rem 0.9rem 1rem; min-height: 11rem;
+  }
+  .shelf-day h3 { color: var(--tone-text); font-size: 1.45rem; }
+  .tag { display: block; border-radius: 6px; padding: 0.55rem 0.7rem; background: var(--tone-soft); color: var(--color-ink); }
+  .tag + .tag { margin-top: 0.5rem; }
+  .tag-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; line-height: 1.15; }
+  .tag-qty { font-size: 0.9rem; color: var(--color-ink-soft); }
+  .tone-past { --tone: var(--color-tomato); --tone-text: var(--color-tomato); --tone-soft: var(--color-tomato-soft); }
+  .tone-soon { --tone: var(--color-yolk-bright); --tone-text: var(--color-yolk); --tone-soft: var(--color-yolk-soft); }
+
+  @media (max-width: 900px) {
+    /* On a phone the shelf becomes a row you swipe along. */
+    .shelf {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%;
+      overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem;
+    }
+    .shelf-day { scroll-snap-align: start; }
+  }
 }
 
 @layer utilities {
-  .animate-rise { animation: rise 0.5s cubic-bezier(0.2,0.7,0.2,1) both; }
-  @keyframes rise { from { opacity:0; transform:translateY(10px);} to { opacity:1; transform:translateY(0);} }
+  .animate-rise { animation: rise 0.35s ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

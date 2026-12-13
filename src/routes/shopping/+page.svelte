@@ -32,7 +32,6 @@
 </svelte:head>
 
 <section class="mb-6">
-	<p class="font-mono text-xs uppercase tracking-widest text-[var(--color-terra)]">Shopping</p>
 	<h1 class="mt-1 text-3xl">What to buy next</h1>
 	<p class="mt-2 text-[var(--color-ink-soft)]">
 		Ingredients that unlock the recipes closest to what you already have.
@@ -40,12 +39,12 @@
 </section>
 
 {#if form?.addedCount}
-	<p class="mb-4 rounded-xl border border-[var(--color-sage)] bg-[var(--color-sage-soft)] px-4 py-3 text-sm font-medium text-[var(--color-sage-deep)]" role="status">
+	<p class="mb-4 rounded-xl border border-[var(--color-leaf)] bg-[var(--color-leaf-soft)] px-4 py-3 text-sm font-medium text-[var(--color-leaf-deep)]" role="status">
 		Added {form.addedCount} item{form.addedCount === 1 ? '' : 's'} to your fridge with a 7-day default expiry.
 	</p>
 {/if}
 {#if form?.message}
-	<p class="mb-4 rounded-xl bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-danger)]" role="alert">
+	<p class="mb-4 rounded-xl bg-[var(--color-tomato-soft)] px-4 py-3 text-sm text-[var(--color-tomato)]" role="alert">
 		{form.message}
 	</p>
 {/if}
@@ -66,7 +65,7 @@
 							value={item}
 							checked={Boolean(checked[item])}
 							onchange={() => toggle(item)}
-							class="size-4 accent-[var(--color-terra)]"
+							class="size-4 accent-[var(--color-leaf)]"
 						/>
 						<span class="font-semibold {checked[item] ? 'line-through text-[var(--color-ink-soft)]' : ''}">{item}</span>
 					</label>
@@ -88,7 +87,7 @@
 		{#each data.suggestions as s}
 			<a href="/recipes/{s.recipe.id}" class="panel card-hover block">
 				<h3 class="text-lg">{s.recipe.title}</h3>
-				<p class="mt-1 text-sm text-[var(--color-ink-soft)]">Missing: {s.missing.join(', ') || 'none'}</p>
+				<p class="mt-1 text-sm text-[var(--color-ink-soft)]">{s.missing.length > 0 ? `Still need ${s.missing.join(', ')}` : 'You have everything'}</p>
 			</a>
 		{/each}
 	</div>

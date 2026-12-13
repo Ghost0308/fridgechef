@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { PageData, ActionData } from './$types';
-	import { expiryStatus, daysUntil } from '#lib/util/expiry';
+	import { expiryStatus, freshnessLabel, shortDate } from '#lib/util/expiry';
+	import { guessCategory } from '#lib/util/categories';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 
@@ -9,6 +10,14 @@
 	let search = $state('');
 
 	const categoryMap = $derived(new Map(data.categories.map((c) => [c.id, c])));
+
+	// The category follows the name you type until you pick one yourself.
+	let newName = $state('');
+	let pickedCategory = $state<string | null>(null);
+	const guessedCategory = $derived(
+		String(data.categories.find((c) => c.name === guessCategory(newName))?.id ?? '')
+	);
+	const categoryValue = $derived(pickedCategory ?? guessedCategory);
 
 	const filteredItems = $derived.by(() => {
 		const q = search.trim().toLowerCase();
@@ -26,35 +35,42 @@
 				return false;
 			}
 			return true;
-		});
+		}).sort((a, b) => a.expiresAt.getTime() - b.expiresAt.getTime());
 	});
+
+	const tabs = [
+		{ key: 'active', label: 'In the fridge' },
+		{ key: 'urgent', label: 'Use soon' },
+		{ key: 'used', label: 'Used' },
+		{ key: 'wasted', label: 'Thrown out' },
+		{ key: 'all', label: 'All' }
+	] as const;
 </script>
 
 <svelte:head>
-	<title>FridgeChef - Items</title>
+	<title>Fridge - FridgeChef</title>
 </svelte:head>
 
 <section class="mb-6 flex flex-wrap items-end justify-between gap-4">
 	<div>
-		<p class="font-mono text-xs uppercase tracking-widest text-[var(--color-terra)]">Items</p>
-		<h1 class="mt-1 text-3xl">Fridge inventory</h1>
+		<h1>What's in the fridge</h1>
 	</div>
-	<div class="flex flex-wrap items-center gap-3 text-xs font-mono text-[var(--color-ink-soft)]">
+	<div class="flex flex-wrap items-center gap-3 text-xs font-display text-[var(--color-ink-soft)]">
 		<span class="badge badge-fresh">{data.waste.usedCount} used</span>
-		<span class="badge badge-expired">{data.waste.wastedCount} wasted</span>
+		<span class="badge badge-expired">{data.waste.wastedCount} thrown out</span>
 		<span class="badge badge-out">{data.waste.savedPercent}% saved</span>
 	</div>
 </section>
 
 <section class="panel mb-8">
-	<h2 class="text-xl">Add an item</h2>
+	<h2>Add food</h2>
 	{#if form?.message}
-		<p class="mt-2 rounded-lg bg-[var(--color-danger-soft)] px-3 py-2 text-sm text-[var(--color-danger)]">{form.message}</p>
+		<p class="mt-2 rounded-lg bg-[var(--color-tomato-soft)] px-3 py-2 text-sm text-[var(--color-tomato)]">{form.message}</p>
 	{/if}
 	<form method="POST" action="?/add" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 		<div class="field">
 			<label for="name">Name</label>
-			<input id="name" name="name" class="input" required maxlength="80" placeholder="Tomatoes" />
+			<input id="name" name="name" class="input" required maxlength="80" placeholder="Tomatoes" bind:value={newName} />
 		</div>
 		<div class="field">
 			<label for="quantity">Quantity</label>
@@ -66,8 +82,14 @@
 		</div>
 		<div class="field">
 			<label for="categoryId">Category</label>
-			<select id="categoryId" name="categoryId" class="input">
-				<option value="">-</option>
+			<select
+				id="categoryId"
+				name="categoryId"
+				class="input"
+				value={categoryValue}
+				onchange={(e) => (pickedCategory = e.currentTarget.value)}
+			>
+				<option value="">Not sure</option>
 				{#each data.categories as c}
 					<option value={c.id}>{c.emoji} {c.name}</option>
 				{/each}
@@ -89,27 +111,34 @@
 
 <section>
 	<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-		<h2 class="text-xl">Items ({filteredItems.length})</h2>
+		<h2>{filteredItems.length} item{filteredItems.length === 1 ? '' : 's'}</h2>
 		<div class="flex flex-wrap items-center gap-2">
 			<input
 				type="search"
 				bind:value={search}
-				placeholder="Filter items..."
-				aria-label="Filter fridge items"
+				placeholder="Search"
+				aria-label="Search the fridge"
 				class="input w-44 py-1.5 text-sm"
 			/>
-			<div class="flex flex-wrap gap-1">
-				<button type="button" onclick={() => (filterTab = 'active')} class="btn btn-small {filterTab === 'active' ? 'btn-primary' : 'btn-secondary'}">Active</button>
-				<button type="button" onclick={() => (filterTab = 'urgent')} class="btn btn-small {filterTab === 'urgent' ? 'btn-primary' : 'btn-secondary'}">Expiring</button>
-				<button type="button" onclick={() => (filterTab = 'used')} class="btn btn-small {filterTab === 'used' ? 'btn-primary' : 'btn-secondary'}">Used</button>
-				<button type="button" onclick={() => (filterTab = 'wasted')} class="btn btn-small {filterTab === 'wasted' ? 'btn-primary' : 'btn-secondary'}">Wasted</button>
-				<button type="button" onclick={() => (filterTab = 'all')} class="btn btn-small {filterTab === 'all' ? 'btn-primary' : 'btn-secondary'}">All</button>
+			<div class="flex flex-wrap gap-1" role="group" aria-label="Show">
+				{#each tabs as tab (tab.key)}
+					<button
+						type="button"
+						aria-pressed={filterTab === tab.key}
+						onclick={() => (filterTab = tab.key)}
+						class="btn btn-small {filterTab === tab.key ? 'btn-primary' : 'btn-secondary'}"
+					>
+						{tab.label}
+					</button>
+				{/each}
 			</div>
 		</div>
 	</div>
 
 	{#if filteredItems.length === 0}
-		<div class="panel text-center text-[var(--color-ink-soft)]">No items match this view.</div>
+		<div class="panel text-center text-[var(--color-ink-soft)]">
+			{search.trim() ? `Nothing in this list matches "${search.trim()}".` : 'Nothing here yet.'}
+		</div>
 	{:else}
 		<div class="grid gap-3">
 			{#each filteredItems as item}
@@ -126,16 +155,15 @@
 							{#if outcome === 'used'}
 								<span class="badge badge-fresh">used</span>
 							{:else if outcome === 'wasted'}
-								<span class="badge badge-expired">wasted</span>
+								<span class="badge badge-expired">thrown out</span>
 							{:else}
 								<span class="badge {status === 'fresh' ? 'badge-fresh' : status === 'soon' ? 'badge-soon' : 'badge-expired'}">
-									{status === 'fresh' ? 'fresh' : status === 'soon' ? `${daysUntil(item.expiresAt)}d left` : `${Math.abs(daysUntil(item.expiresAt))}d ago`}
+									{freshnessLabel(item.expiresAt)}
 								</span>
 							{/if}
 						</div>
 						<p class="mt-1 text-sm text-[var(--color-ink-soft)]">
-							{item.quantity} {item.unit} · expires {item.expiresAt.toLocaleDateString()}
-							{#if item.notes} · {item.notes}{/if}
+							{item.quantity} {item.unit}, good until {shortDate(item.expiresAt)}{#if item.notes}. {item.notes}{/if}
 						</p>
 					</div>
 					<div class="flex flex-wrap items-center gap-2">
@@ -143,18 +171,18 @@
 							<form method="POST" action="?/outcome">
 								<input type="hidden" name="id" value={item.id} />
 								<input type="hidden" name="outcome" value="used" />
-								<button type="submit" class="btn btn-secondary btn-small">Mark used</button>
+								<button type="submit" class="btn btn-secondary btn-small">Used it</button>
 							</form>
 							<form method="POST" action="?/outcome">
 								<input type="hidden" name="id" value={item.id} />
 								<input type="hidden" name="outcome" value="wasted" />
-								<button type="submit" class="btn btn-ghost btn-small">Wasted</button>
+								<button type="submit" class="btn btn-ghost btn-small">Threw it out</button>
 							</form>
 						{:else}
 							<form method="POST" action="?/outcome">
 								<input type="hidden" name="id" value={item.id} />
 								<input type="hidden" name="outcome" value="active" />
-								<button type="submit" class="btn btn-secondary btn-small">Restore</button>
+								<button type="submit" class="btn btn-secondary btn-small">Put back</button>
 							</form>
 						{/if}
 						<form method="POST" action="?/delete">

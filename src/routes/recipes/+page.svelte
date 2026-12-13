@@ -31,7 +31,6 @@
 
 <section class="mb-6 flex flex-wrap items-end justify-between gap-4">
 	<div>
-		<p class="font-mono text-xs uppercase tracking-widest text-[var(--color-terra)]">Recipes</p>
 		<h1 class="mt-1 text-3xl">Cook from what you have</h1>
 		<p class="mt-2 text-[var(--color-ink-soft)]">
 			Suggestions ranked by how many ingredients you already own.
@@ -65,7 +64,7 @@
 				<a href="/recipes/{s.recipe.id}" class="panel card-hover block">
 					<div class="flex items-start justify-between gap-2">
 						<h3 class="text-lg">{s.recipe.title}</h3>
-						<span class="badge {s.matchPercent >= 80 ? 'badge-fresh' : s.matchPercent >= 50 ? 'badge-soon' : 'badge-out'}">{s.matchPercent}%</span>
+						<span class="badge {s.matchPercent === 100 ? 'badge-fresh' : 'badge-out'}">{s.matchPercent === 100 ? 'you have it all' : `${s.matchPercent}% on hand`}</span>
 					</div>
 					<p class="mt-1 text-sm text-[var(--color-ink-soft)]">{s.recipe.description}</p>
 					<div class="mt-3 flex items-center gap-3 text-xs text-[var(--color-ink-soft)]">
@@ -76,7 +75,7 @@
 					{#if s.missing.length > 0}
 						<p class="mt-2 text-xs text-[var(--color-ink-soft)]">Need: {s.missing.join(', ')}</p>
 					{:else}
-						<p class="mt-2 text-xs font-semibold text-[var(--color-sage-deep)]">You have everything!</p>
+						<p class="mt-2 text-xs font-semibold text-[var(--color-leaf-deep)]">You have everything!</p>
 					{/if}
 				</a>
 			{/each}

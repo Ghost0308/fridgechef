@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { db } from './db';
 import { items, categories } from './schema';
-import { normalizeIngredient } from '../util/recipes';
+import { ingredientMatches } from '../util/recipes';
 
 export type ItemOutcome = 'active' | 'used' | 'wasted';
 
@@ -81,11 +81,10 @@ export function markOutcome(id: number, outcome: ItemOutcome) {
 }
 
 export function markItemsUsedByNames(ingredientNames: string[]): number {
-	const targets = new Set(ingredientNames.map(normalizeIngredient));
 	const active = listItems(false);
 	let updated = 0;
 	for (const item of active) {
-		if (targets.has(normalizeIngredient(item.name))) {
+		if (ingredientNames.some((name) => ingredientMatches(item.name, name))) {
 			markOutcome(item.id, 'used');
 			updated += 1;
 		}

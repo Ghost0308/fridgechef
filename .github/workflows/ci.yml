@@ -48,6 +48,9 @@ jobs:
           echo "$headers" | grep -i "^content-security-policy: default-src 'self'"
           echo "$headers" | grep -i '^x-frame-options: DENY'
           echo "$headers" | grep -i '^x-content-type-options: nosniff'
+          # no-referrer would make browsers send `Origin: null` on form posts, which
+          # SvelteKit rejects. curl can't show that, so check the policy itself.
+          echo "$headers" | grep -i '^referrer-policy: same-origin'
           post() {
             curl -s -o /dev/null -w '%{http_code}' -X POST -H "Origin: $1" \
               -H 'Content-Type: application/x-www-form-urlencoded' --data "$2" 'http://127.0.0.1:4312/items?/add'
